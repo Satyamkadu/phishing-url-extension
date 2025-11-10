@@ -1,0 +1,45 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    width: 250px; /* Sets a fixed width for the popup */
+    padding: 10px;
+    background-color: #f4f4f4;
+}
+
+.container {
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+h3 {
+    margin-top: 0;
+    color: #333;
+}
+
+.form-button {
+    font-size: 14px;
+    padding: 10px 15px;
+    background-color: #007BFF;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%; /* Makes the button fill the width */
+}
+
+.form-button:hover {
+    background-color: #0056b3;
+}
+
+/* These classes will be added by our JavaScript */
+.result-phishing {
+    color: #D8000C; /* Red */
+    font-weight: bold;
+}
+
+.result-legitimate {
+    color: #4F8A10; /* Green */
+    font-weight: bold;
+}
