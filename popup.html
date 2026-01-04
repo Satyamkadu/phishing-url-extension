@@ -1,15 +1,39 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Phishing Detector</title>
+    <title>SecurePhish</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        body { width: 300px; padding: 15px; font-family: 'Segoe UI', sans-serif; text-align: center; }
+        h2 { margin: 0 0 10px; color: #333; }
+        .status { font-size: 14px; margin-bottom: 15px; color: #666; }
+        
+        .btn-group { display: flex; gap: 10px; justify-content: center; margin-top: 15px; }
+        
+        button {
+            padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; color: white; font-weight: bold; flex: 1;
+        }
+        .btn-safe { background-color: #28a745; }
+        .btn-phish { background-color: #dc3545; }
+        button:hover { opacity: 0.9; }
+
+        #message { margin-top: 10px; font-size: 12px; color: #007bff; display: none; }
+    </style>
 </head>
 <body>
-    <div class="container">
-        <h3>Phishing URL Detector</h3>
-        <p id="message">Click 'Check' to analyze this page.</p>
-        <button id="checkButton" class="form-button">Check Current Page</button>
+    <img src="images/icon128.png" style="width: 50px; margin-bottom: 10px;">
+    <h2>SecurePhish</h2>
+    <div class="status">System is Active & Scanning...</div>
+    
+    <div style="border-top: 1px solid #eee; padding-top: 10px;">
+        <p style="font-size: 12px; margin: 0;">Help us train the AI:</p>
+        <div class="btn-group">
+            <button id="btn-report-safe" class="btn-safe">Report Safe</button>
+            <button id="btn-report-phish" class="btn-phish">Report Phish</button>
+        </div>
     </div>
+
+    <div id="message"></div>
     <script src="popup.js"></script>
 </body>
 </html>

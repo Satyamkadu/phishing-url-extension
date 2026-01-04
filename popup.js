@@ -1,58 +1,40 @@
-// Wait for the popup's HTML content to be fully loaded
+// popup.js
+
 document.addEventListener('DOMContentLoaded', function() {
     
-    // Get references to the button and the message area
-    const checkButton = document.getElementById('checkButton');
-    const message = document.getElementById('message');
+    // 1. Get current tab URL
+    chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
+        let currentUrl = tabs[0].url;
 
-    // Add a click listener to the button
-    checkButton.addEventListener('click', function() {
-        
-        // Disable button and show a loading message
-        checkButton.disabled = true;
-        message.textContent = "Analyzing...";
-        message.className = ''; // Reset the CSS class
+        // Button: Report as Safe (Green)
+        document.getElementById('btn-report-safe').addEventListener('click', function() {
+            sendFeedback(currentUrl, 0); // 0 = Safe
+        });
 
-        // 1. Get the current active tab
-        chrome.tabs.query({ active: true, currentWindow: true }, function(tabs) {
-            let currentTab = tabs[0];
-            let urlToCheck = currentTab.url;
-
-            // 2. Send the URL to your Flask API
-            // Note: Your Flask server must be running!
-            fetch('http://127.0.0.1:5000/predict', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                },
-                body: 'url=' + encodeURIComponent(urlToCheck)
-            })
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error('Network response was not ok');
-                }
-                return response.json(); // Parse the JSON response
-            })
-            .then(data => {
-                // 3. Display the result from the API
-                message.textContent = data.prediction_text;
-                
-                // Apply the correct CSS class (red or green)
-                if (data.prediction_text.includes('Phishing')) {
-                    message.classList.add('result-phishing');
-                } else {
-                    message.classList.add('result-legitimate');
-                }
-                
-                checkButton.disabled = false; // Re-enable button
-            })
-            .catch(error => {
-                // 4. Handle errors (like if your Flask server isn't running)
-                console.error('Error:', error);
-                message.textContent = "Error: Could not connect to the server.";
-                message.classList.add('result-phishing');
-                checkButton.disabled = false; // Re-enable button
-            });
+        // Button: Report as Phishing (Red)
+        document.getElementById('btn-report-phish').addEventListener('click', function() {
+            sendFeedback(currentUrl, 1); // 1 = Phishing
         });
     });
 });
+
+function sendFeedback(url, label) {
+    const msgDiv = document.getElementById('message');
+    msgDiv.style.display = 'block';
+    msgDiv.innerText = "Sending feedback...";
+
+    fetch("http://127.0.0.1:5000/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: url, label: label })
+    })
+    .then(response => response.json())
+    .then(data => {
+        msgDiv.style.color = "green";
+        msgDiv.innerText = "Success! Model will be retrained.";
+    })
+    .catch(error => {
+        msgDiv.style.color = "red";
+        msgDiv.innerText = "Error: Backend not running.";
+    });
+}
